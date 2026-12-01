@@ -124,7 +124,9 @@ from figures import save_figure        # already imported in notebooks 02–05
 save_figure("03-knn-median-score-by-k")
 ```
 
-This writes `docs/md/figures/03-knn-median-score-by-k.png` at 300 dpi, then displays the figure as usual. Re-running the notebook replaces the file, so the paper always shows the current result.
+This writes `docs/md/figures/03-knn-median-score-by-k.png` at 300 dpi, then displays the figure as usual. Re-running the notebook replaces the file, so the paper always shows the current result. To refresh every figure at once, run `python src/run_notebooks.py` and then the converter.
+
+A cell can show a figure without calling `plt.show()`, because Jupyter draws any open figure at the end of the cell. Those figures still need a `save_figure(...)` call, or they won't reach the paper.
 
 **Naming is how the paper links back to the code.** A figure name must start with the two-digit number of the notebook that makes it, followed by lowercase words joined by hyphens. `save_figure` rejects any other name. Use the same name as the label:
 

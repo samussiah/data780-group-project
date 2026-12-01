@@ -19,6 +19,19 @@ or run `python src/combine_shards.py` to write one parquet per region to `data/c
 
 To change the quality filter (thresholds or window), edit the parameters at the top of `notebooks/01_preprocessing.ipynb` and rerun it; the committed data does not change. To re-extract from Caravan (other columns, dates or sub-datasets), run `python src/build_subset.py --archive PATH/TO/Caravan-csv.tar.gz`, or without `--archive` to stream it from Zenodo.
 
+## Regenerating the analysis
+
+To re-run every notebook in order (`01_preprocessing` through the last one), each in a fresh kernel, run this from the repository root:
+
+```
+python src/run_notebooks.py               # everything
+python src/run_notebooks.py --from 03     # 03 onwards, if 01-02 are already up to date
+python src/run_notebooks.py --only 02 04  # just these
+python src/run_notebooks.py --list        # show what would run
+```
+
+Outputs are saved back into the notebooks, and every figure is re-exported to `docs/md/figures/` (see [docs/README.md](docs/README.md)). Later notebooks read files that earlier ones write, so the run stops at the first notebook that fails. That notebook is saved with the traceback in the failing cell. Notebook 01 must have run at least once on your machine before the others, because it builds the git-ignored `data/features/`. To add a notebook to the run, name it `NN_description.ipynb` with the next free number.
+
 ## Data overview
 
 The subset has three parts: daily time series (17 variables per basin), static attributes (216 columns per basin), and bookkeeping files. The modelling work uses US and AUS only; GB basins (620 kept) are still in the files but are excluded by the splits in `data/processed/splits/`.
