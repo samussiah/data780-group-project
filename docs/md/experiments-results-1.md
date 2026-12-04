@@ -1,0 +1,19 @@
+- k-Nearest Neighbors
+  - k-nearest same-region training basins
+  - distance spaces
+    - spatial: nearest donor at least 100km away
+    - attr_curated: Euclidean distance on 13 standardized attributes
+    - attr_pca: Euclidean distance on the first 10 principal components of all 179 numeric attributes
+  - grid: k ∈ {1, 3, 5, 10, 20} × {inverse, uniform} weights × 3 spaces × 5 folds.
+  - split design: kNN with k=1 and k=5 was rerun under three designs: blocks + buffer, blocks with no buffer, and random basin folds to capture how much random folds inflate skill
+- k-Means Donors
+  - donors: every same-region training basin in the test basin's k-means cluster, with a fallback on the next-nearest centroid's cluster
+  - clustering: standardize attributes > PCA > k-means, fit on each fold's training basins. test basins are assigned to the nearest centroid
+  - PCA spaces:
+    - components accounting for 90% of variance: ~30
+    - first 10 components, to match attr_pca in kNN
+  - grid: 3, 4, 6, 8, 10, 20, 40, 60, 80 x {uniform, inverse} weights x 2 spaces x 5 folds
+  - clusters supply many more donors than kNN
+  - each k-means prediction is paired with kNN in the same space
+  - comparisons: paired per basin, k-means - matched kNN
+  - paired comparison of pca10 - pca90
