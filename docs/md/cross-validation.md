@@ -10,10 +10,8 @@ However, blocking alone does not fully ameliorate the vicinity issue, as a basin
 
 ![Illustration of Spatial Blocking](figures/fold-buffer-schematic.png){#fig:fold-buffer-schematic width=100%}
 
-With spatial cross-validation established, we applied a temporal split of training and test data, a method with borrowed from a recent publication [@zhang2026]. 
+With spatial cross-validation established, we applied a temporal split of training and test data, a method with borrowed from a recent publication evaluating water flow prediction [@zhang2026]. The training period spanned data from October 1986 through September 2003, and the test period October 2004 through September 2014. We also included a warm-up period, to establish a lag of one year's worth of the forcing variable data, and a gap between training in test to remove correlation between successive years. We also required basins have data across the full train and test periods.
 
+Climate indices in the Caravan database are computed across the full timespan, including test years, so we replaced the packaged derviations with derivations limited to the training period, to prevent leakage. Additionally, we excluded latitude and longitude as features to avoid introducing knowledge around basin vicinity. Scalers, PCA, and k-means are fit on a fold's training basins only.
 
-From the outset a problem that needed to be addressed was the influence of water basins with sensor data in close vicinity to water basins without sensor data. In order to avoid inflating the performance of each model by influencing their predictions with water basins in close proximity to a water basin of interest, we applied a configurable, 300km diameter to divide the basins across the US and Australia into blocks. In contrast with individual water basins, these blocks became the units used to split training and testing data for each model we evaluated. No water basin within a block  We then divided these blocks into 5 folds for k-fold validation. B
-
-To avoid the influence of proximity problem we implemented a configurable geographical buffer into our model training approach. 
-
+With spatial cross-validation and leakage addressed, the foundation is set for an honest evaluation of water flow prediction.
