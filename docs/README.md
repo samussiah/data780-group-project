@@ -120,26 +120,26 @@ References live in `docs/tex/references.bib`, which is maintained by hand. It is
 Don't export notebook plots by hand. End the plotting cell with `save_figure(...)` from `src/figures.py` instead of `plt.show()`:
 
 ```python
-from figures import save_figure        # already imported in notebooks 02–05
-save_figure("03-knn-median-score-by-k")
+from figures import save_figure        # already imported in notebooks 01–05 and 07
+save_figure("04-knn-median-score-by-k")
 ```
 
-This writes `docs/md/figures/03-knn-median-score-by-k.png` at 300 dpi, then displays the figure as usual. Re-running the notebook replaces the file, so the paper always shows the current result. To refresh every figure at once, run `python src/run_notebooks.py` and then the converter.
+This writes `docs/md/figures/04-knn-median-score-by-k.png` at 300 dpi, then displays the figure as usual. Re-running the notebook replaces the file, so the paper always shows the current result. To refresh every figure at once, run `python src/run_notebooks.py` and then the converter.
 
 A cell can show a figure without calling `plt.show()`, because Jupyter draws any open figure at the end of the cell. Those figures still need a `save_figure(...)` call, or they won't reach the paper.
 
 **Naming is how the paper links back to the code.** A figure name must start with the two-digit number of the notebook that makes it, followed by lowercase words joined by hyphens. `save_figure` rejects any other name. Use the same name as the label:
 
 ```markdown
-![Median skill falls as donors are added.](figures/03-knn-median-score-by-k.png){#fig:03-knn-median-score-by-k width=100%}
+![Median skill falls as donors are added.](figures/04-knn-median-score-by-k.png){#fig:04-knn-median-score-by-k width=100%}
 ```
 
 To find the code behind any figure in the paper, search the notebooks for its name. The PNG also records the source notebook and git commit in its metadata. `-dirty` after the commit means the notebook had uncommitted changes when it ran.
 
 ```python
 from PIL import Image
-Image.open("docs/md/figures/03-knn-median-score-by-k.png").text
-# {'Title': '03-knn-median-score-by-k', 'Source': 'notebooks/03_knn_donors.ipynb', 'Commit': 'ef4dc8b', ...}
+Image.open("docs/md/figures/04-knn-median-score-by-k.png").text
+# {'Title': '04-knn-median-score-by-k', 'Source': 'notebooks/04_knn_donors.ipynb', 'Commit': 'ef4dc8b', ...}
 ```
 
 Figures without a number prefix, such as `basin-map.png` or `fold-buffer-schematic.png`, were made outside the notebooks. `fold-buffer-schematic.png` is rendered from the `.svg` beside it, so edit the SVG and re-export the PNG if it needs changing.

@@ -4,7 +4,7 @@ The primary task of this analysis is predicting flow at ungauged basins. A rando
 
 Blocks are defined separately in the two regions we evaluated, the United States and Australia, via complete-linkage agglomerative clustering on great-circle distance, with a 300km criterion, meaning no two basins in a block are more than 300km apart. This approach resulted in 91 US blocks and 43 Australian blocks, with a median of six basins per block. With blocking establish, we next assigned each block to one of five folds, resulting in ~240 basins per fold. Each fold contains a basin's entire set of water flow measurements.
 
-![Blocking and Folds by Region](figures\01-spatial-blocks-and-folds.png){#fig:spatial-blocks-and-folds width=100%}
+![Blocking and Folds by Region (Notebook 01)](figures/01-spatial-blocks-and-folds.png){#fig:01-spatial-blocks-and-folds width=100%}
 
 However, blocking alone does not fully ameliorate the vicinity issue, as a basin in one block can still lie in close proximity to a basin in another. Accordingly, within each fold, we designated any training basin within 100km of a test basin as a buffer basin and excluded it in both training and testing. This filter removed ~10% of basins from each fold, reducing the amount of training data, but importantly helped mitigate the influence of proximity on model accuracy.
 
