@@ -5,10 +5,10 @@ Usage:
 
 In any Markdown file under docs/md (outside docs/md/tables), a block such as
 
-    <!-- table: 03-knn-median-nse | Median NSE across test basins. -->
+    <!-- table: 04-knn-median-nse | Median NSE across test basins. -->
     <!-- /table -->
 
-is rewritten so that it contains docs/md/tables/03-knn-median-nse.md, followed
+is rewritten so that it contains docs/md/tables/04-knn-median-nse.md, followed
 by the caption after ``|`` (if any) as a Pandoc ``Table:`` caption. The
 caption has to sit inside the block: an HTML comment between a table and its
 caption stops Pandoc from attaching the caption. Anything already between the

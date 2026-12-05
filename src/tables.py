@@ -3,7 +3,7 @@
 Usage, in a notebook, alongside the table you display:
 
     from tables import save_table
-    save_table(summary.round(3), "03-knn-median-nse")
+    save_table(summary.round(3), "04-knn-median-nse")
 
 Names follow the figure rule in ``figures.py``: they start with the two-digit
 number of the notebook that makes the table (``03-...`` comes from
@@ -12,7 +12,7 @@ number of the notebook that makes the table (``03-...`` comes from
 Each table is written as a Markdown pipe table. To place one in a section of
 the paper, put a pair of markers in the section's Markdown file:
 
-    <!-- table: 03-knn-median-nse | Median NSE across test basins. -->
+    <!-- table: 04-knn-median-nse | Median NSE across test basins. -->
     <!-- /table -->
 
 The text after ``|`` is the caption (optional; citations such as
@@ -56,7 +56,7 @@ def save_table(df: pd.DataFrame | pd.Series, name: str, floatfmt: str = "g") -> 
         leading columns.
     name
         Lowercase, hyphenated, starting with the notebook's two-digit number,
-        e.g. ``"03-knn-median-nse"``. No extension.
+        e.g. ``"04-knn-median-nse"``. No extension.
     floatfmt
         Number format passed to ``tabulate``; the default ``"g"`` prints
         rounded values as they are.

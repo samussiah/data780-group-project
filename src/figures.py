@@ -3,18 +3,18 @@
 Usage, in a notebook, in place of ``plt.show()``:
 
     from figures import save_figure
-    save_figure("03-knn-median-score-by-k")
+    save_figure("04-knn-median-score-by-k")
 
 Names must start with the two-digit number of the notebook that makes the
 figure (``03-...`` comes from ``notebooks/03_*.ipynb``). That prefix is the
 link from the paper back to the code. Use the same name as the figure's label
-in Markdown: ``{#fig:03-knn-median-score-by-k}``.
+in Markdown: ``{#fig:04-knn-median-score-by-k}``.
 
 The PNG also records the source notebook and the git commit in its metadata.
 To read them back:
 
     from PIL import Image
-    Image.open("docs/md/figures/03-knn-median-score-by-k.png").text
+    Image.open("docs/md/figures/04-knn-median-score-by-k.png").text
 """
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def save_figure(name: str, fig: plt.Figure | None = None, show: bool = True) -> 
     ----------
     name
         Lowercase, hyphenated, starting with the notebook's two-digit number,
-        e.g. ``"04-cluster-profiles"``. No extension.
+        e.g. ``"03-cluster-profiles"``. No extension.
     fig
         The figure to save. Defaults to ``plt.gcf()``, which also covers
         seaborn's figure-level plots (``relplot``, ``catplot`` ...).
