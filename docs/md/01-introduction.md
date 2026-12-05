@@ -8,10 +8,26 @@ Our approach will test whether the standard practice that "similar rivers behave
 
 Clustering may discard important information from the raw attributes of the water basins in the training data and predefined weather windows may need additional context to account for slow snowmelt and groundwater levels. However, clustering may help when training basins are scarce, where informatively characterizing a water basin from its raw attributes is impractical. Therefore, our main focus will be to evaluate whether clustering helps when training basins are scarce.
 
-We will assess our model on its predictive accuracy of water flow, as measured with the Nash-Sutcliffe Efficiency metric:
+We will assess our model on its predictive accuracy of water flow, as measured with the following metrics:
+
+- Nash-Sutcliffe Efficiency
 
 $$
 \mathrm{NSE} = 1 - \frac{\sum_{t} \left(Q_{\mathrm{obs},t} - Q_{\mathrm{pred},t}\right)^2}{\sum_{t} \left(Q_{\mathrm{obs},t} - \bar{Q}_{\mathrm{obs}}\right)^2}
 $$
 
- We will train separate neural networks for each cluster. New and test observations will be assigned to the nearest cluster centroid and then routed to the corresponding neural network for prediction. To avoid leakage we will split by basin using spatially-blocked folds; refit scalers PCA and clustering inside each fold; and train on earlier years to avoid temporal correlation.
+- Kling-Gupta Efficiency
+
+$$
+\mathrm{KGE} = 1 - \sqrt{(r - 1)^2 + (\alpha - 1)^2 + (\beta - 1)^2}
+$$
+
+where $r$ is the Pearson correlation between simulated and observed flow, $\alpha = \sigma_s / \sigma_o$ is the ratio of their standard deviations, and $\beta = \mu_s / \mu_o$ is the ratio of their means [@gupta2009].
+
+We will evaluate the following methods with and without k-means clustering information:
+ 
+- k-nearest neighbors
+- ridge regression
+- LightGBM
+
+With clustering, test observations will be assigned to the nearest cluster centroid and then routed to the corresponding neural network for prediction. To avoid leakage we will split by basin using spatially-blocked folds; refit scalers PCA and clustering inside each fold; and train on earlier years to avoid temporal correlation.
