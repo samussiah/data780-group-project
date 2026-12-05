@@ -1,4 +1,4 @@
-# Discussion
+## LightGBM
 
 The implementation of several different machine learning methods yielded mixed results, while leaving room for further exploration. Most literature concerning the use of the Caravan dataset, particularly the prediction of streamflow, involve using deeper learning methods such as LSTM models and neural networks. The combination of methods used in this analysis, both supervised and unsupervised, differed heavily, instead seeking to find a simpler implementation that still yielded similar performace as a deep learning model.
 

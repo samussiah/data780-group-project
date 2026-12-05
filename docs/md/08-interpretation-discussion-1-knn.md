@@ -15,7 +15,7 @@ Going in to the analysis, we anticipated k-nearest neighbors would not be very a
 
 K-nearest neighbors is an intuitive but demonstrably ineffective method. However, additional training basins from a wider set of regions and catchments may improve efficacy. The data exist but time constraints and computational considerations prevented their evaluation for this project.
 
-## K-Means Donors
+## K-Means Donors {#k-means-donors-discussion}
 
 As a follow-up to the k-nearest neighbors approach, we evaluated k-means clustering-derived donors. Instead of predicting a test basin's waterflow with its nearest neighbors as defined  with standardized attributes, principal components, and spatially, we predicted its waterflow with contributes from donors in the centroid in which it fell. This approach yielded inferior predictive accuracy than k-nearest neighbors, which can be chalked up to centered versus uncentered donor pools.
 
