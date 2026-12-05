@@ -32,7 +32,7 @@ As an alternative to drawing donors by spatial and Euclidean distance, we evalua
 In order to evaluate similarly sized donor sets as the k-nearest neighbors parameter grid, we  extended k for the k-means donors analysis, testing both weight settings and two distance spaces:
 
 - k ∈ {3, 4, 8, 10, 20, 40, 60, 80}
-- weights ∈ {uniform, iVnverse}
+- weights ∈ {uniform, inverse}
 - spaces ∈ {PCA 90% variance, first 10 principal components}
 
 With `k=80`, 15 median donors contributed to a test basin's waterflow prediction, aligning most closely with the `k=20` scenario in the k-nearest neighbors analysis. This setting allowed us to define more granular neighborhoods, but did not improve accuracy substantially.

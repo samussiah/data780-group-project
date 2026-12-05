@@ -1,5 +1,22 @@
 \documentclass{article}
 \usepackage[utf8]{inputenc}
+% pdfLaTeX can't typeset these symbols when typed directly in the Markdown
+% (e.g. "r≈0.9", "k ∈ {1, 3}"); map them to math-mode equivalents
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}  % ≈
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}      % ∈
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}     % ≤
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}     % ≥
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}        % − (minus sign)
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}   % ×
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}      % ±
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}} % →
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}   % α
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}    % β
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}} % ε
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}     % η
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}      % μ
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}   % σ
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}   % Δ
 
 \title{DATA 780 Group Project: Waterflow \\ \large Final Report}
 \author{%
