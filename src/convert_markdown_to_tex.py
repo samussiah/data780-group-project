@@ -4,6 +4,9 @@ Usage:
     python src/convert_markdown_to_tex.py
 
 Requires Pandoc. Existing output files are overwritten.
+
+Table markers in the Markdown are filled first (see sync_tables.py). The
+table files themselves, in docs/md/tables, are not converted on their own.
 """
 from __future__ import annotations
 
@@ -11,6 +14,8 @@ import shutil
 import subprocess
 import zipfile
 from pathlib import Path
+
+import sync_tables
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCE_DIR = REPO / "docs" / "md"
@@ -20,6 +25,8 @@ FIGURES_DST = OUTPUT_DIR / "figures"
 ARCHIVE = REPO / "docs" / "tex.zip"  # gitignored; upload to Overleaf
 # Not converted: references live in docs/tex/references.bib (hand-maintained).
 SKIP = {"references.md"}
+# Tables saved by the notebooks; pulled into sections by sync_tables, not converted alone.
+TABLES_DIR = sync_tables.TABLES
 
 
 def copy_figures() -> None:
@@ -45,8 +52,11 @@ def main() -> None:
     if pandoc is None:
         raise SystemExit("Pandoc is required but was not found on PATH.")
 
+    sync_tables.main()  # fill table markers before converting
+
     markdown_files = sorted(
-        p for p in SOURCE_DIR.rglob("*.md") if p.name not in SKIP
+        p for p in SOURCE_DIR.rglob("*.md")
+        if p.name not in SKIP and TABLES_DIR not in p.parents
     )
     if not markdown_files:
         print(f"No Markdown files found in {SOURCE_DIR}")

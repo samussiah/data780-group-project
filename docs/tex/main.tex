@@ -25,6 +25,9 @@
 % `preprint` shows author names (the default mode prints "Anonymous Author(s)")
 \usepackage[preprint]{nips_2018}
 \usepackage{graphicx}  % figures from docs/md/figures
+% Pandoc writes Markdown tables as longtable with booktabs rules; wide tables
+% also use array (>{...} column specs) and calc (\real relative widths)
+\usepackage{longtable,booktabs,array,calc}
 \providecommand{\pandocbounded}[1]{#1}  % newer Pandoc wraps images in this
 \providecommand{\tightlist}{%  % Pandoc emits this inside compact lists
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
