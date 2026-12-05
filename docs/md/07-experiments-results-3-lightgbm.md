@@ -1,4 +1,4 @@
-# Experiments/Results
+## LightGBM
 
 The LightGBM models were trained on 20% of the training set, and then evaluated through the entirity of the test set, and scored through median NSE, KGE, as well as log NSE. In each fold, 20% of the training basins are drawn at random (about 175 basins) using a seed built from the fold and draw number, so every arm sees the same basins. The draw is then repeated five times, giving five independent small training sets per fold. Test basins and the test period remain unchanged. After running models on 20% of the training set, the models were also trained on the full training set to compare results and gain a complete picture on overall model performance across the entirity of the training and test sets.
 
