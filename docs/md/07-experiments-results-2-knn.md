@@ -1,19 +1,42 @@
-- k-Nearest Neighbors
-  - k-nearest same-region training basins
-  - distance spaces
-    - spatial: nearest donor at least 100km away
-    - attr_curated: Euclidean distance on 13 standardized attributes
-    - attr_pca: Euclidean distance on the first 10 principal components of all 179 numeric attributes
-  - grid: k ∈ {1, 3, 5, 10, 20} × {inverse, uniform} weights × 3 spaces × 5 folds.
-  - split design: kNN with k=1 and k=5 was rerun under three designs: blocks + buffer, blocks with no buffer, and random basin folds to capture how much random folds inflate skill
-- k-Means Donors
-  - donors: every same-region training basin in the test basin's k-means cluster, with a fallback on the next-nearest centroid's cluster
-  - clustering: standardize attributes > PCA > k-means, fit on each fold's training basins. test basins are assigned to the nearest centroid
-  - PCA spaces:
-    - components accounting for 90% of variance: ~30
-    - first 10 components, to match attr_pca in kNN
-  - grid: 3, 4, 6, 8, 10, 20, 40, 60, 80 x {uniform, inverse} weights x 2 spaces x 5 folds
-  - clusters supply many more donors than kNN
-  - each k-means prediction is paired with kNN in the same space
-  - comparisons: paired per basin, k-means - matched kNN
-  - paired comparison of pca10 - pca90
+## k-Nearest Neighbors
+
+As a baseline, we modelled waterflow on the k-nearest same-region training basins, evaluating accuracy on NSE and KGE [@oudin2008; gupta2009]. This method involves averaging the waterflow of neighboring basins, where "neighbor" is evaluated in three ways:
+
+- spatial: the nearest donor(s) at least 100km away
+- curated attributes: the nearest donor(s) by Euclidean distance calculated with 13 standardized attributes
+- PCA: the nearest donor(s) by Euclidean distance calculated with the first 10 principal components of all 179 numeric attributes
+
+We evaluated each definition of neighbor across folds on the following parameter combinations:
+
+- k ∈ {1, 3, 5, 10, 20}
+- weights ∈ {uniform, inverse}
+  - uniform: each donor contributes equally
+  - inverse: each donor contributes inversely proportionally by their distance from the target basin
+
+To understand how basin vicinity influences model accuracy and inflates skill, we also evaluated kNN with `k=1` and `k=5` on three designs:
+
+- blocks plus a 100km buffer
+- blocks without a buffer
+- random basin folds
+
+The figure below illustrates the effect of donors from random basins and unbuffered blocks on nearest-gauge transfer:
+
+![Nearest-Gauge Transfer by Design (Notebook 3)](figures\03-nearest-gauge-by-design.png){#fig:03-nearest-gauge-by-design width=100%}
+
+Random basin folds resulted in the most basins above `NSE=0`, followed by unbuffered blocks and buffered blocks.
+
+## k-Means Donors
+
+As an alternative to drawing donors by spatial and Euclidean distance, we evaluated drawing donors from the k-means clustering centroid a test basin falls in. To maintain equivalency with the k-nearest neighbors approach, donors were only drawn from same-region training basins within the contributing centroid. Intuitively, k-means donors performed worse than k-nearest neighbors because a test basin near a centroid's boundary has higher similarity to basins in its vicinity than to the centroid at large. In the uncommon scenario where no same-region donors existed in the centroid, we drew donors from same-region basins in the next closest centroid.
+
+In order to evaluate similarly sized donor sets as the k-nearest neighbors parameter grid, we  extended k for the k-means donors analysis, testing both weight settings and two distance spaces:
+
+- k ∈ {3, 4, 8, 10, 20, 40, 60, 80}
+- weights ∈ {uniform, iVnverse}
+- spaces ∈ {PCA 90% variance, first 10 principal components}
+
+With `k=80`, 15 median donors contributed to a test basin's waterflow prediction, aligning most closely with the `k=20` scenario in the k-nearest neighbors analysis. This setting allowed us to define more granular neighborhoods, but did not improve accuracy substantially.
+
+![k-Means Donors by Number of Clusters (Notebook 6)](figures\06-kmeans-donors-by-n-clusters.png){#fig:06-kmeans-donors-by-clusters width=100%}
+
+As expected, coarser clusters with more donors performed poorly relative to smaller clusters, although in Australia performance dropped after `k=40` on NSE.
