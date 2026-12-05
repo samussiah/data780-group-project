@@ -1,0 +1,65 @@
+\begin{itemize}
+\tightlist
+\item
+  k-Nearest Neighbors
+
+  \begin{itemize}
+  \tightlist
+  \item
+    k-nearest same-region training basins
+  \item
+    distance spaces
+
+    \begin{itemize}
+    \tightlist
+    \item
+      spatial: nearest donor at least 100km away
+    \item
+      attr\_curated: Euclidean distance on 13 standardized attributes
+    \item
+      attr\_pca: Euclidean distance on the first 10 principal components
+      of all 179 numeric attributes
+    \end{itemize}
+  \item
+    grid: k ∈ \{1, 3, 5, 10, 20\} × \{inverse, uniform\} weights × 3
+    spaces × 5 folds.
+  \item
+    split design: kNN with k=1 and k=5 was rerun under three designs:
+    blocks + buffer, blocks with no buffer, and random basin folds to
+    capture how much random folds inflate skill
+  \end{itemize}
+\item
+  k-Means Donors
+
+  \begin{itemize}
+  \tightlist
+  \item
+    donors: every same-region training basin in the test basin's k-means
+    cluster, with a fallback on the next-nearest centroid's cluster
+  \item
+    clustering: standardize attributes \textgreater{} PCA \textgreater{}
+    k-means, fit on each fold's training basins. test basins are
+    assigned to the nearest centroid
+  \item
+    PCA spaces:
+
+    \begin{itemize}
+    \tightlist
+    \item
+      components accounting for 90\% of variance: \textasciitilde30
+    \item
+      first 10 components, to match attr\_pca in kNN
+    \end{itemize}
+  \item
+    grid: 3, 4, 6, 8, 10, 20, 40, 60, 80 x \{uniform, inverse\} weights
+    x 2 spaces x 5 folds
+  \item
+    clusters supply many more donors than kNN
+  \item
+    each k-means prediction is paired with kNN in the same space
+  \item
+    comparisons: paired per basin, k-means - matched kNN
+  \item
+    paired comparison of pca10 - pca90
+  \end{itemize}
+\end{itemize}
