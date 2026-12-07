@@ -31,10 +31,10 @@ where $r$ is the Pearson correlation between simulated and observed streamflow, 
 
 As a foundation for each model, we apply a set of cross-validation strategies [@roberts2017] to avoid spatial autocorrelation and prevent leakage:
 
-- 300km spatial blocks of water basins across 5 folds
-- a 100km spatial buffer around test basins
+- 300 km spatial blocks of water basins across 5 folds
+- a 100 km spatial buffer around test basins
 - temporal training (1986-2003) and test (2004-2014) streamflow measurements
 - climate indices recomputed on training data
 - scalers, PCA, and k-means clustering fit inside each fold
 
-K-means clustering did not meaningfully improve results, and in fact performed worse in the k-nearest neighbors setting drawing donors from a test basin's assigned cluster. However, median per-basin NSE improved from 0.058 with k-nearest neighbors (`k=20`, spatial donors, inverse weighting) to 0.12 with ridge regression to 0.358 with LightGBM (square-root streamflow target with engineered rain lag features).
+K-means clustering did not meaningfully improve results, and in fact performed worse in the k-nearest neighbors setting drawing donors from a test basin's assigned cluster. However, median per-basin NSE improved from 0.058 with k-nearest neighbors (`k=20`, spatial donors, inverse weighting) to 0.12 with ridge regression to 0.358 with LightGBM (square-root streamflow target with engineered rain lag features). Additionally, even trained on only 20% of training basins, cluster membership did not outperform full static attributes in the LightGBM analysis.
