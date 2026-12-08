@@ -1,7 +1,7 @@
 \subsection{Ridge Regression}\label{ridge-regression}
 
-As an alternative to donor-based approaches, we evaluated Ridge
-Regression to predict daily streamflow. We evaluated Ridge Regression
+As an alternative to donor-based approaches, we evaluated ridge
+regression to predict daily streamflow. We evaluated ridge regression
 using the five spatial folds established during preprocessing,
 maintaining a 100 km spatial buffer between training and testing basins.
 The model achieved a median Nash--Sutcliffe Efficiency (NSE) of 0.116, a
@@ -11,7 +11,7 @@ basins achieved positive NSE scores, indicating that the model generally
 outperformed the observed mean streamflow baseline.
 
 Compared with the kNN donor approach, which achieved a median NSE of
-0.058, Ridge Regression demonstrated an absolute improvement of 0.058 in
+0.058, ridge regression demonstrated an absolute improvement of 0.058 in
 median NSE. Regional analysis indicated stronger median performance
 across Australian basins, with a median NSE of 0.127 compared with 0.105
 for US basins. Performance varied across spatial folds, with median NSE
@@ -21,12 +21,10 @@ ungauged basins.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio]{06-regional-nse.png}}
-\caption{Held-out basin NSE by region}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/06-regional-nse.png}
+\caption{Distribution of held-out basin NSE scores for Australia and the
+United States (Notebook 06)}\label{fig:06-regional-nse}
 \end{figure}
-
-\emph{Figure 1. Distribution of held-out basin NSE scores for Australia
-and the United States.}
 
 Looking at the standardized regression coefficients, volumetric soil
 moisture was the most influential predictor category, followed by
@@ -34,12 +32,11 @@ precipitation-related variables and snow fraction.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio]{06-feature-coefficients.png}}
-\caption{Mean absolute standardized regression coefficients}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/06-feature-coefficients.png}
+\caption{Top 15 numerical predictors ranked by mean absolute
+standardized regression coefficient (Notebook
+06)}\label{fig:06-feature-coefficients}
 \end{figure}
-
-\emph{Figure 2. Top 15 numerical predictors ranked by mean absolute
-standardized regression coefficient.}
 
 Despite the improvement in median basin-level performance, the model
 exhibited substantial prediction errors for a small number of basins,

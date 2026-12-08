@@ -9,7 +9,7 @@ then repeated five times, giving five independent small training sets
 per fold. Test basins and the test period remain unchanged. After
 running models on 20\% of the training set, the models were also trained
 on the full training set to compare results and gain a complete picture
-on overall model performance across the entirety of the training and
+of overall model performance across the entirety of the training and
 test sets.
 
 \begin{figure}
@@ -26,17 +26,17 @@ test sets.
 07)}\label{fig:07-cluster-minus-static}
 \end{figure}
 
-Overall, the best performing model configuration, measured through
+Overall, the best-performing model configurations, measured through
 median NSE, were those that implemented static attributes only. The
 cluster\_id, as derived from the initial k-means clustering, provided no
 major change or improvement in scoring, and the static configuration
-performed best across all fold, regardless of the number of k-means
-clusters. The best performing raw static attribute model, trained on the
+performed best across all folds, regardless of the number of k-means
+clusters. The best-performing raw static attribute model, trained on the
 full training set, achieved a median NSE score of 0.213. Similarly, the
-best performing cluster model, with 4 k-folds, achieved a median NSE of
-0.200, and the best performing weather model achieved a median NSE of
-0.209. Thus, catchment groupings through initial clustering did not
-improve performance as expected, despite introducing an attribute
+best-performing cluster model, with k = 4 clusters, achieved a median
+NSE of 0.200, and the best-performing weather model achieved a median
+NSE of 0.209. Thus, catchment groupings through initial clustering did
+not improve performance as expected, despite introducing an attribute
 measuring similarity between basins as an influence of predictive
 streamflow.
 
@@ -44,9 +44,9 @@ Adjustments to the LightGBM model configurations were also explored,
 including adjusting the target variable from log transformations to
 square root, and adding new attributes such as precipitation lags and
 weights (variants B, C, D, and E). These models were compared to the
-best performing model configurations from before (A), and variants B-E
+best-performing model configurations from before (A), and variants B--E
 are built using the same folds, testing basins, testing scores, and
-specifications as variant A. Variants B-E only use the k=4 clustering
+specifications as variant A. Variants B--E only use the k=4 clustering
 configuration, as that seemed to be the ideal number of clusters found
 in the LightGBM runs for variant A.
 
@@ -65,19 +65,19 @@ in the LightGBM runs for variant A.
 \end{figure}
 
 These adjustments result in a significant change in median NSE across
-variants B-E compared to the original configurations in variant A.
+variants B--E compared to the original configurations in variant A.
 Similar to what was found previously, clustering through catchment
 groupings did little to improve model performance compared to the
-weather-only and static attribute configurations. However, the square
-root transformation of the target variable streamflow resulted in a big
-jump in median NSE from around 0.20 to 0.30. Additionally, adding
+weather-only and static attribute configurations. However, the
+square-root transformation of the target variable streamflow resulted in
+a big jump in median NSE from around 0.20 to 0.30. Additionally, adding
 precipitation lags improved the score further to around 0.35. The
 addition of basin weights through inverse variance hurt performance for
 variants C and D compared to the other variants.
 
-Overall the best performing variant and configuration was variant E with
-k=4 clusters, which produced a median NSE of 0.358. Variant E also
-produced the best performing models across all three configurations
+Overall, the best-performing variant and configuration was variant E
+with k=4 clusters, which produced a median NSE of 0.358. Variant E also
+produced the best-performing models across all three configurations
 (weather, cluster, and static), with NSE scores all above 0.30. Variant
 E includes the square root of streamflow as the target, as well as
 implementing the 1-3 day mean precipitation lag as an attribute.

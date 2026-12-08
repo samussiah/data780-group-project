@@ -17,15 +17,15 @@ methods:
 
 \subsection{k-Nearest Neighbors}\label{k-nearest-neighbors}
 
-As a baseline, we modelled waterflow on the k-nearest same-region
+As a baseline, we modeled streamflow on the k-nearest same-region
 training basins, evaluating accuracy on NSE \citep{nash1970} and KGE
-\citep{gupta2009}. This method involves averaging the waterflow of
+\citep{gupta2009}. This method involves averaging the streamflow of
 neighboring basins, where ``neighbor'' is evaluated in three ways:
 
 \begin{itemize}
 \tightlist
 \item
-  spatial: the nearest donor(s) at least 100km away
+  spatial: the nearest donor(s) at least 100 km away
 \item
   curated attributes: the nearest donor(s) by Euclidean distance
   calculated with 13 standardized attributes
@@ -49,7 +49,7 @@ parameter combinations:
   \item
     uniform: each donor contributes equally
   \item
-    inverse: each donor contributes inversely proportionally by their
+    inverse: each donor contributes in inverse proportion to its
     distance from the target basin
   \end{itemize}
 \end{itemize}
@@ -61,15 +61,16 @@ designs:
 \begin{itemize}
 \tightlist
 \item
-  blocks plus a 100km buffer
+  blocks plus a 100 km buffer
 \item
   blocks without a buffer
 \item
   random basin folds
 \end{itemize}
 
-The figure below illustrates the effect of donors from random basins and
-unbuffered blocks on nearest-gauge transfer:
+Figure \ref{fig:04-nearest-gauge-by-design} illustrates the effect of
+donors from random basins and unbuffered blocks on nearest-gauge
+transfer:
 
 \begin{figure}
 \centering
@@ -94,9 +95,9 @@ centroid at large. In the uncommon scenario where no same-region donors
 existed in the centroid, we drew donors from same-region basins in the
 next closest centroid.
 
-In order to evaluate similarly sized donor sets as the k-nearest
-neighbors parameter grid, we extended k for the k-means donors analysis,
-testing both weight settings and two distance spaces:
+In order to evaluate donor sets similar in size to those in the
+k-nearest neighbors parameter grid, we extended k for the k-means donors
+analysis, testing both weight settings and two distance spaces:
 
 \begin{itemize}
 \tightlist
@@ -109,7 +110,7 @@ testing both weight settings and two distance spaces:
 \end{itemize}
 
 With \texttt{k=80}, a median of 15 donors contributed to a test basin's
-waterflow prediction, aligning most closely with the \texttt{k=20}
+streamflow prediction, aligning most closely with the \texttt{k=20}
 scenario in the k-nearest neighbors analysis. This setting allowed us to
 define more granular neighborhoods, but did not improve accuracy
 substantially.

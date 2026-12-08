@@ -5,7 +5,7 @@ Accurate streamflow estimation in ungauged water basins is a valuable resource f
 Today, hydrologists tune a physical model for each water basin with historical measured streamflow. For rivers without sensor data, they borrow information from nearby, similar "donor" rivers, which has proven to be imprecise and prone to failure. Deep learning models trained on hundreds of rivers now do better [@kratzert2019], but they're computationally intensive and lack interpretability.
 
 Our approach tests whether the assumption underlying standard practice, that similar rivers behave alike [@oudin2008], improves with unsupervised water basin clustering and predictive models accounting for weather forcing and static catchment attributes, and whether clustering helps when training basins are scarce. We compare models with minimal inputs, a basin's k-means cluster, and its full attributes (LightGBM) to identify the most accurate approach. Additionally, we evaluate the most predictive characteristics, including whether k-means clustering is an informative input, with the following methods:
- 
+
 - k-nearest neighbors
 - k-means donors
 - ridge regression
@@ -13,7 +13,7 @@ Our approach tests whether the assumption underlying standard practice, that sim
 
 To assess the predictive accuracy of each approach, we employ the following metrics:
 
-- Nash-Sutcliffe Efficiency [@nash1970], a measure of how well a model's predictions match observed data
+- Nash–Sutcliffe Efficiency [@nash1970], a measure of how well a model's predictions match observed data
 
 $$
 \mathrm{NSE} = 1 - \frac{\sum_{t} \left(Q_{\mathrm{obs},t} - Q_{\mathrm{pred},t}\right)^2}{\sum_{t} \left(Q_{\mathrm{obs},t} - \bar{Q}_{\mathrm{obs}}\right)^2}
@@ -21,7 +21,7 @@ $$
 
 where a value of 1 indicates a perfect prediction and 0 indicates no better than predicting a water basin's mean streamflow.
 
-- Kling-Gupta Efficiency [@gupta2009], an alternative measure of predictive accuracy that aggregates timing, variability, and overall bias
+- Kling–Gupta Efficiency [@gupta2009], an alternative measure of predictive accuracy that aggregates timing, variability, and overall bias
 
 $$
 \mathrm{KGE} = 1 - \sqrt{(r - 1)^2 + (\alpha - 1)^2 + (\beta - 1)^2}
@@ -33,7 +33,7 @@ As a foundation for each model, we apply a set of cross-validation strategies [@
 
 - 300 km spatial blocks of water basins across 5 folds
 - a 100 km spatial buffer around test basins
-- temporal training (1986-2003) and test (2004-2014) streamflow measurements
+- temporal training (1986–2003) and test (2004–2014) streamflow measurements
 - climate indices recomputed on training data
 - scalers, PCA, and k-means clustering fit inside each fold
 
