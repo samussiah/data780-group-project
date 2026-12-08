@@ -3,7 +3,7 @@ As an alternative to donor-based approaches, we evaluated Ridge Regression to pr
 
 Compared with the kNN donor approach, which achieved a median NSE of 0.058, Ridge Regression demonstrated an absolute improvement of 0.058 in median NSE. Regional analysis indicated stronger median performance across Australian basins, with a median NSE of 0.127 compared with 0.105 for US basins. Performance varied across spatial folds, with median NSE values ranging from 0.066 to 0.191, suggesting that geographical and hydrological differences influence the model's ability to generalize to ungauged basins.
 
-![Held-out basin NSE by region](regional_nse.png)
+![Held-out basin NSE by region](06-regional-nse.png)
 
 *Figure 1. Distribution of held-out basin NSE scores for Australia and the United States.*
 
