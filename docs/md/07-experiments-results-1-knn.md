@@ -36,15 +36,15 @@ Random basin folds resulted in the most basins above `NSE=0`, followed by unbuff
 
 ## k-Means Donors
 
-As an alternative to drawing donors by spatial and Euclidean distance, we evaluated drawing donors from the k-means clustering centroid a test basin falls in. To maintain equivalency with the k-nearest neighbors approach, donors were only drawn from same-region training basins within the contributing centroid. Intuitively, k-means donors performed worse than k-nearest neighbors because a test basin near a centroid's boundary has higher similarity to basins in its vicinity than to the centroid at large. In the uncommon scenario where no same-region donors existed in the centroid, we drew donors from same-region basins in the next closest centroid.
+As an alternative to drawing donors by spatial and Euclidean distance, we evaluated drawing donors from the k-means clustering centroid a test basin falls in. To maintain equivalency with the k-nearest neighbors approach, donors were only drawn from same-region training basins within the contributing centroid. Unsurprisingly, k-means donors performed worse than k-nearest neighbors because a test basin near a centroid's boundary has higher similarity to basins in its vicinity than to the centroid at large. In the uncommon scenario where no same-region donors existed in the centroid, we drew donors from same-region basins in the next closest centroid.
 
-In order to evaluate similarly sized donor sets as the k-nearest neighbors parameter grid, we  extended k for the k-means donors analysis, testing both weight settings and two distance spaces:
+In order to evaluate similarly sized donor sets as the k-nearest neighbors parameter grid, we extended k for the k-means donors analysis, testing both weight settings and two distance spaces:
 
 - k ∈ {3, 4, 8, 10, 20, 40, 60, 80}
 - weights ∈ {uniform, inverse}
 - spaces ∈ {PCA 90% variance, first 10 principal components}
 
-With `k=80`, 15 median donors contributed to a test basin's waterflow prediction, aligning most closely with the `k=20` scenario in the k-nearest neighbors analysis. This setting allowed us to define more granular neighborhoods, but did not improve accuracy substantially.
+With `k=80`, a median of 15 donors contributed to a test basin's waterflow prediction, aligning most closely with the `k=20` scenario in the k-nearest neighbors analysis. This setting allowed us to define more granular neighborhoods, but did not improve accuracy substantially.
 
 ![k-Means Donors by Number of Clusters (Notebook 05)](figures/05-kmeans-donors-by-n-clusters.png){#fig:05-kmeans-donors-by-n-clusters width=100%}
 
