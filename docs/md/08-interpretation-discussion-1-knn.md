@@ -7,7 +7,7 @@ Below we cover our findings from application of the following methods:
 - Ridge Regression
 - LightGBM
 
-## K-Nearest Neigbors
+## K-Nearest Neighbors
 
 With k-nearest neighbors, we aimed to establish a baseline model against which to compare performance and improve upon. The approach helped level-set expectations and reproduce previous research [@oudin2008]. Indeed, we found that spatial proximity introduced the most skill into the model because water basin donors in close proximity to a test basin of interest behave similarly. Additionally, we confirmed that randomly drawn donors irrespective of blocking and buffering contributed the most information to model accuracy [@roberts2017].
 

@@ -14,5 +14,3 @@ Looking at the standardized regression coefficients, volumetric soil moisture wa
 *Figure 2. Top 15 numerical predictors ranked by mean absolute standardized regression coefficient.*
 
 Despite the improvement in median basin-level performance, the model exhibited substantial prediction errors for a small number of basins, particularly within spatial fold 3. These extreme errors resulted in negative overall NSE values across all five folds, demonstrating limitations in model robustness.
-
-
