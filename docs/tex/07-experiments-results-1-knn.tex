@@ -87,12 +87,12 @@ As an alternative to drawing donors by spatial and Euclidean distance,
 we evaluated drawing donors from the k-means clustering centroid a test
 basin falls in. To maintain equivalency with the k-nearest neighbors
 approach, donors were only drawn from same-region training basins within
-the contributing centroid. Intuitively, k-means donors performed worse
-than k-nearest neighbors because a test basin near a centroid's boundary
-has higher similarity to basins in its vicinity than to the centroid at
-large. In the uncommon scenario where no same-region donors existed in
-the centroid, we drew donors from same-region basins in the next closest
-centroid.
+the contributing centroid. Unsurprisingly, k-means donors performed
+worse than k-nearest neighbors because a test basin near a centroid's
+boundary has higher similarity to basins in its vicinity than to the
+centroid at large. In the uncommon scenario where no same-region donors
+existed in the centroid, we drew donors from same-region basins in the
+next closest centroid.
 
 In order to evaluate similarly sized donor sets as the k-nearest
 neighbors parameter grid, we extended k for the k-means donors analysis,
@@ -108,7 +108,7 @@ testing both weight settings and two distance spaces:
   spaces ∈ \{PCA 90\% variance, first 10 principal components\}
 \end{itemize}
 
-With \texttt{k=80}, 15 median donors contributed to a test basin's
+With \texttt{k=80}, a median of 15 donors contributed to a test basin's
 waterflow prediction, aligning most closely with the \texttt{k=20}
 scenario in the k-nearest neighbors analysis. This setting allowed us to
 define more granular neighborhoods, but did not improve accuracy

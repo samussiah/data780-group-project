@@ -3,11 +3,11 @@
 The implementation of several different machine learning methods yielded
 mixed results, while leaving room for further exploration. Most
 literature concerning the use of the Caravan dataset, particularly the
-prediction of streamflow, involve using deeper learning methods such as
+prediction of streamflow, involves using deep learning methods such as
 LSTM models and neural networks. The combination of methods used in this
 analysis, both supervised and unsupervised, differed heavily, instead
 seeking to find a simpler implementation that still yielded similar
-performace as a deep learning model.
+performance as a deep learning model.
 
 Clustering was considered in order to support gaps in training data,
 particularly in regions where basins are scarce and there is not much
@@ -21,7 +21,7 @@ k-means clustering methods, it appears that clustering seldom improved
 performance across configurations, and in some cases slightly hurt
 performance. This suggests that cluster id merely served as an
 additional unnecessary attribute that did not meaningfully contribute to
-predictive performance; its ommision in both static attribute and
+predictive performance; its omission in both static attribute and
 weather exclusive configurations led to similar if not better
 performance as measured by median NSE scores.
 
@@ -46,14 +46,14 @@ motivated by a desire to improve the influence of high flows in the
 model; the log transformation would compress high flows more compared to
 a square root transformation. Thus, high flows, resulting from floods or
 other environmental factors, would be weighed more in training. This
-resulted in improvement in performancel NSE scores across the three
+resulted in improvement in performance; NSE scores across the three
 configurations improved from 0.200 to around 0.300.
 
 The implementation of new lagged features, such as precipitation lag,
 was implemented to better capture streamflow as a function of cumulative
 precipitation measurements, rather than focus on same-day measurement
-totals. This was intially addressed through various weather windows,
-which measure the average trailing measurements across 7, 30, 90, annd
+totals. This was initially addressed through various weather windows,
+which measure the average trailing measurements across 7, 30, 90, and
 365 days. 1, 2, and 3 day lag, along with the 3-day average, were added
 as 4 additional features for varients D and E, to introduce more
 balance. This again resulted in an improvement in performance; NSE
@@ -61,7 +61,7 @@ scores across the three configurations ranged from 0.301 to 0.358 for
 varients D and E.
 
 Weights were also introduced in order to mitigate influence of larger
-basins, again to acheive a more balanced training set. As seen through
+basins, again to achieve a more balanced training set. As seen through
 the results, the addition of weights based on inverse of flow variance
 had little to no impact on model performance.
 

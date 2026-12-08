@@ -9,7 +9,7 @@ basins in the Caravan v1.6 US (CAMELS, 667 basins) and Australian
 (CAMELS-AUS, 541 basins) datasets. An inexpensive, interpretable method
 that can be easily deployed where we have confidence in its predictive
 power is therefore a useful tool, and understanding where different
-approaches fails furthers understanding of hydrologic processes.
+approaches fail furthers understanding of hydrologic processes.
 
 Today, hydrologists tune a physical model for each water basin with
 historical measured streamflow. For rivers without sensor data, they
@@ -54,13 +54,13 @@ following metrics:
 \mathrm{NSE} = 1 - \frac{\sum_{t} \left(Q_{\mathrm{obs},t} - Q_{\mathrm{pred},t}\right)^2}{\sum_{t} \left(Q_{\mathrm{obs},t} - \bar{Q}_{\mathrm{obs}}\right)^2}
 \]
 
-where a value of 1 indicates a perfect prediction and 0 no better than
-predicting a water basin's mean streamflow.
+where a value of 1 indicates a perfect prediction and 0 indicates no
+better than predicting a water basin's mean streamflow.
 
 \begin{itemize}
 \tightlist
 \item
-  Kling-Gupta Efficiency \citep{gupta2009}, a alternative measure of
+  Kling-Gupta Efficiency \citep{gupta2009}, an alternative measure of
   predictive accuracy that aggregates timing, variability, and overall
   bias
 \end{itemize}
@@ -99,6 +99,6 @@ test basin's assigned cluster. However, median per-basin NSE improved
 from 0.058 with k-nearest neighbors (\texttt{k=20}, spatial donors,
 inverse weighting) to 0.12 with ridge regression to 0.358 with LightGBM
 (square-root streamflow target with engineered rain lag features).
-Additionally, even trained on only 20\% of training basins, cluster
+Additionally, even when trained on only 20\% of training basins, cluster
 membership did not outperform full static attributes in the LightGBM
 analysis.

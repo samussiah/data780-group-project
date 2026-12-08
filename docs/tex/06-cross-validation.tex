@@ -32,7 +32,7 @@ entire set of streamflow measurements.
 However, blocking alone does not fully ameliorate the vicinity issue, as
 a basin in one block can still lie in close proximity to a basin in
 another. Accordingly, within each fold, we designated any training basin
-within 100 km of a test basin as a buffer basin and excluded it in
+within 100 km of a test basin as a buffer basin and excluded it from
 training. This filter removed \textasciitilde6-11\% of basins from each
 fold, reducing the amount of training data, but importantly helped
 mitigate the influence of proximity on model accuracy.
@@ -53,8 +53,8 @@ warm-up period (October 1985 through September 1986) to establish a full
 year of forcing data for the longest weather window of 365 days, and a
 gap between training and test to sidestep autocorrelated streamflow
 carryover from the training period to the test period. We also required
-basins have at least 15 valid of years of data with no more than 15\% of
-days missing across the full train and test periods.
+that basins have at least 15 valid years of data with no more than 15\%
+of days missing across the full train and test periods.
 
 Climate indices in the Caravan database are computed across the full
 timespan, including test years, so we replaced the packaged derivations
