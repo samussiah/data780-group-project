@@ -19,7 +19,7 @@ $$
 \mathrm{NSE} = 1 - \frac{\sum_{t} \left(Q_{\mathrm{obs},t} - Q_{\mathrm{pred},t}\right)^2}{\sum_{t} \left(Q_{\mathrm{obs},t} - \bar{Q}_{\mathrm{obs}}\right)^2}
 $$
 
-where a value of 1 indicates a perfect prediction and 0 no better than predicting the water basins mean streamflow.
+where a value of 1 indicates a perfect prediction and 0 no better than predicting a water basin's mean streamflow.
 
 - Kling-Gupta Efficiency [@gupta2009], a alternative measure of predictive accuracy that aggregates timing, variability, and overall bias
 

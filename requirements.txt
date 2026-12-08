@@ -1,0 +1,23 @@
+# Python 3.13 was used for the committed results. Versions are the ones the analysis was run with.
+
+# analysis
+numpy==2.2.3
+pandas==2.2.3
+pyarrow==26.0.0
+scikit-learn==1.7.1
+lightgbm==4.7.0
+joblib==1.5.1
+matplotlib==3.10.0
+seaborn==0.13.2
+
+# running notebooks (src/run_notebooks.py, or Jupyter)
+ipykernel==6.29.5
+nbformat==5.10.4
+nbclient==0.10.2
+
+# re-extracting data from Caravan (src/build_subset.py; optional)
+requests==2.32.3
+
+# slides (src/render_slides.py)
+python-pptx==1.0.2
+pillow==11.1.0
