@@ -1,8 +1,15 @@
 # Experiments & Results
 
+Below we cover our application of and results from the following methods:
+
+- K-Nearest Neighbors
+- K-Means Donors
+- Ridge Regression
+- LightGBM
+
 ## k-Nearest Neighbors
 
-As a baseline, we modelled waterflow on the k-nearest same-region training basins, evaluating accuracy on NSE [@oudin2008] and KGE [@gupta2009]. This method involves averaging the waterflow of neighboring basins, where "neighbor" is evaluated in three ways:
+As a baseline, we modelled waterflow on the k-nearest same-region training basins, evaluating accuracy on NSE [@nash1970] and KGE [@gupta2009]. This method involves averaging the waterflow of neighboring basins, where "neighbor" is evaluated in three ways:
 
 - spatial: the nearest donor(s) at least 100km away
 - curated attributes: the nearest donor(s) by Euclidean distance calculated with 13 standardized attributes

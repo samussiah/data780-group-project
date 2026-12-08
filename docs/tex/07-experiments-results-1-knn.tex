@@ -1,9 +1,24 @@
 \section{Experiments \& Results}\label{experiments-results}
 
+Below we cover our application of and results from the following
+methods:
+
+\begin{itemize}
+\tightlist
+\item
+  K-Nearest Neighbors
+\item
+  K-Means Donors
+\item
+  Ridge Regression
+\item
+  LightGBM
+\end{itemize}
+
 \subsection{k-Nearest Neighbors}\label{k-nearest-neighbors}
 
 As a baseline, we modelled waterflow on the k-nearest same-region
-training basins, evaluating accuracy on NSE \citep{oudin2008} and KGE
+training basins, evaluating accuracy on NSE \citep{nash1970} and KGE
 \citep{gupta2009}. This method involves averaging the waterflow of
 neighboring basins, where ``neighbor'' is evaluated in three ways:
 
