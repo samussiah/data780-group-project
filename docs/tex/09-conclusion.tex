@@ -4,7 +4,7 @@ In this project we evaluated the accuracy of several supervised and
 unsupervised machine learning methods as measured by NSE and KGE on
 predicted streamflow. We found that, controlling for spatial
 autocorrelation, the traditional approach of borrowing information from
-donor basins only modestly improved upon predicting a water basins
+donor basins only modestly improved upon predicting a water basin's
 average streamflow (median per-basin NSE: 0.058), and that borrowing
 information from donors drawn with k-means clusters performed worse.
 While largely ineffective, only modestly outperforming estimating basin
@@ -16,17 +16,18 @@ We progressively improved upon that baseline, first with ridge
 regression. This approach, which penalizes model coefficients to prevent
 overfitting and address multicollinearity, roughly doubled the
 predictive accuracy of k-nearest neighbors (median per-basin NSE: 0.12).
-The method also allowed provided insight into the most important forcing
+The method also provided insight into the most important forcing
 variables, focusing subsequent efforts.
 
 The most accurate approach turned out to be LightGBM, a
 gradient-boosting framework built with decision trees. Using engineered
-variables including a 3-day precipitation lag and a transformed target
-variable (square-root streamflow), this method substantially improved
-upon the other methods (median per-basin NSE: 0.358). The analysis also
-reinforced the findings from the ridge regression analysis, with
-ERA5-Land soil water (layer 3: 28-100 cm) accounting for the most gain
-in both models.
+variables including precipitation lags of 1, 2, and 3 days and a
+transformed target variable (square-root streamflow), this method
+substantially improved upon the other methods (median per-basin NSE:
+0.358). The analysis also reinforced the findings from the ridge
+regression analysis, with ERA5-Land soil water (layer 3: 28--100 cm)
+accounting for the greatest coefficient in ridge regression and the most
+gain in LightGBM.
 
 \begin{figure}
 \centering
@@ -40,5 +41,5 @@ more performant and more interpretable models are still effective in
 predicting streamflow in ungauged water basins. Ideally, this research
 could be reinforced by more stream gauges installed worldwide by
 governments, institutions, and scientists. However, with the data we do
-have, we have the building blocks to provide much needed streamflow
+have, we have the building blocks to provide much-needed streamflow
 estimates to key stakeholders.
