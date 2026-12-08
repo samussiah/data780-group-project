@@ -9,7 +9,7 @@ Compared with the kNN donor approach, which achieved a median NSE of 0.058, Ridg
 
 Looking at the standardized regression coefficients, volumetric soil moisture was the most influential predictor category, followed by precipitation-related variables and snow fraction.
 
-![Mean absolute standardized regression coefficients](feature_coefficients.png)
+![Mean absolute standardized regression coefficients](06-feature-coefficients.png)
 
 *Figure 2. Top 15 numerical predictors ranked by mean absolute standardized regression coefficient.*
 
